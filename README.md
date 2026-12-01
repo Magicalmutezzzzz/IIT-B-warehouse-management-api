@@ -23,7 +23,13 @@ python manage.py runserver 127.0.0.1:8000 --noreload
 
 ## Key routes
 
-`GET /health/` is unauthenticated readiness. Other routes are under `/api/`, including `auth/login/`, `warehouse/`, `operations/load/`, `operations/unload/`, `shuttle/`, `dashboard/`, and `users/`.
+`GET /health/` is unauthenticated readiness. Other routes are under 
+`/api/`, including 
+`auth/login/`, `warehouse/`,
+`operations/load/`,
+`operations/unload/`,
+`shuttle/`, `dashboard/`
+, and `users/`.
 
 The UI repository documents the integrated application and links to the complete design notes. For deployment, set a unique `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=false`, a persistent database path/provider, `DJANGO_ALLOWED_HOSTS`, and the hosted UI in `CORS_ALLOWED_ORIGINS`.
 

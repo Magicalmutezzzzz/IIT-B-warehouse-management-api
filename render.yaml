@@ -1,0 +1,42 @@
+services:
+  - type: web
+    name: iitb-warehouse-management-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && python manage.py migrate --noinput && python manage.py seed_demo
+    startCommand: gunicorn config.wsgi:application --bind 0.0.0.0:$PORT
+    healthCheckPath: /health/
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: iitb-warehouse-db
+          property: connectionString
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "false"
+      - key: DJANGO_ALLOWED_HOSTS
+        fromService:
+          name: iitb-warehouse-management-api
+          type: web
+          envVarKey: RENDER_EXTERNAL_HOSTNAME
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: EVAL_ADMIN_USERNAME
+        sync: false
+      - key: EVAL_ADMIN_PASSWORD
+        sync: false
+      - key: EVAL_AUDITOR_USERNAME
+        sync: false
+      - key: EVAL_AUDITOR_PASSWORD
+        sync: false
+      - key: EVAL_TECHNICIAN_USERNAME
+        sync: false
+      - key: EVAL_TECHNICIAN_PASSWORD
+        sync: false
+
+databases:
+  - name: iitb-warehouse-db
+    databaseName: warehouse
+    user: warehouse
+    plan: free

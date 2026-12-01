@@ -26,3 +26,9 @@ python manage.py runserver 127.0.0.1:8000 --noreload
 `GET /health/` is unauthenticated readiness. Other routes are under `/api/`, including `auth/login/`, `warehouse/`, `operations/load/`, `operations/unload/`, `shuttle/`, `dashboard/`, and `users/`.
 
 The UI repository documents the integrated application and links to the complete design notes. For deployment, set a unique `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=false`, a persistent database path/provider, `DJANGO_ALLOWED_HOSTS`, and the hosted UI in `CORS_ALLOWED_ORIGINS`.
+
+## Render deployment
+
+`render.yaml` provisions a free web service and free managed PostgreSQL database. On Render, `DATABASE_URL` selects PostgreSQL while `SQLITE_PATH` continues to select SQLite locally. The Blueprint asks for the three hosted demo usernames and distinct 12–128 character passwords, and for the hosted UI URL as `CORS_ALLOWED_ORIGINS`; these secrets are never committed. Its build command migrates and seeds the database, and `/health/` is the readiness path.
+
+The free service can cold-start after idle time. Render's free PostgreSQL database expires after 30 days, so this configuration is intended to meet the assessment's 14-day demonstration period, not to provide long-term production retention.
